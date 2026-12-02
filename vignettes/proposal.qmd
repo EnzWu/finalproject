@@ -3,12 +3,35 @@
 ## BST260 Teaching Team, Fall 2026
 ## Nov. 2026
 
-The project will be dedicated to identifying the etiological pattern of waterborne diseases related to setting/water exposure/state by clustering methods. 
+### Dataset I
+The first half of the project will be dedicated to identifying the etiological pattern of waterborne diseases related to setting/water exposure/state by potential spectral/k-mean clustering methods. 
 
-The unit of analysis is the entire dataset for the primary analysis to capture patterns across states. However, further progression will likely narrow the scope down to a few representative states of each broader region.
+The unit of analysis is an individual reported waterborne disease outbreak. The primary analysis will use the full dataset to identify patterns across all U.S. states represented during the study period. The secondary analysis may focus on selected states from each broad U.S. region, chosen based on geographic coverage, outbreak counts, and data completeness. Findings will describe the etiologic distribution among outbreaks captured in the dataset.
 
-Predictors setting (specific place of exposure), water exposure (type of water exposed), and state (within the US) are all coded as categorical.
+Exposure setting is the type of place where the outbreak-associated exposure occurred. Water exposure type is the category of water involved in the exposure. State is the U.S. jurisdiction recorded for the outbreak and serves as a geographic predictor. All three variables will be coded as unordered categorical variables using the dataset's documented categories. Blank and unknown values will be treated as missing, and their frequencies will be reported by variable. The primary clustering analysis will use outbreaks with observed values for all three predictors. A sensitivity analysis will retain outbreaks with missing predictors by coding missing values as an explicit category.
 
-The etiology outcome is coded as categorical.
+The outcome is the reported etiology of the outbreak, coded as an unordered categorical variable using the dataset's documented etiologic categories. Outbreaks with unknown or missing etiology can contribute to clustering when their predictors are available. The percentage with unknown or missing etiology will be reported for each cluster. Comparisons of etiologic distributions will use outbreaks with a recorded etiology.
 
-Confounders to adjust for include year and month for time varying trends as they fit the classical definition of confounding with the operational definition to be checked in the exploratory analysis.
+Confounders to adjust for include year and month for time varying trends as they fit the classical definition of confounding with the operational definition to be checked in the exploratory analysis. The primary analysis will adjust for them by including year and month as categorical covariates.
+
+GPT 6.2-sol was used in this formulation with prompt: Replenish the details on the definition of exposure variable(s) and missingness handling then outcome variable described in "Predictors setting (specific place of exposure), water exposure (type of water exposed), and state (within the US) are all coded as categorical.
+The etiology outcome is coded as categorical" based on the waterborne dataset.
+response: ## Exposures and geographic context
+
+Exposure setting is the type of place where the outbreak-associated exposure occurred. Water exposure type is the category of water involved in the exposure. State is the U.S. jurisdiction recorded for the outbreak and serves as a geographic predictor. All three variables will be coded as unordered categorical variables using the dataset's documented categories. Blank and unknown values will be treated as missing, and their frequencies will be reported by variable. The primary clustering analysis will use outbreaks with observed values for all three predictors. A sensitivity analysis will retain outbreaks with missing predictors by coding missing values as an explicit category.
+
+## Outcome
+
+The outcome is the reported etiology of the outbreak, coded as an unordered categorical variable using the dataset's documented etiologic categories. Outbreaks with unknown or missing etiology can contribute to clustering when their predictors are available. The percentage with unknown or missing etiology will be reported for each cluster. Comparisons of etiologic distributions will use outbreaks with a recorded etiology.
+
+
+### Dataset II
+The second part of the project will compare how the probability of maternal ICU admission differs between those with and without an infection documented as present or treated during pregnancy, after accounting for maternal characteristics through logistic regression methods.
+
+The unit of analysis is births that occurred in the 50 states or Washington, DC, to mothers who lived in those jurisdictions recorded in the 2024 National Center for Health Statistics (NCHS) Natality Public Use File.
+
+The primary exposure is documented infection during pregnancy. It indicates whether gonorrhea (`IP_GON`), syphilis (`IP_SYPH`), chlamydia (`IP_CHLAM`), hepatitis B (`IP_HEPB`), or hepatitis C (`IP_HEPC`) was recorded as present or treated during pregnancy. Infection status will be coded as a binary variable using the birth certificate fields. A delivery will be coded as having a documented infection if any field is marked `Y` and as having no documented infection if all five fields are marked `N`. Blank, unknown, and nonreporting values will be treated as missing. The primary analysis will compare deliveries with and without a documented infection.
+
+The outcome is whether the mother was admitted to an ICU, as recorded in MM_AICU. Unknown, blank, and nonreporting values will be treated as missing and the frequency of ICU admission status is missing in each infection group will be reported.
+
+Confounding variables to be considered include maternal age, education, race and Hispanic origin, number of previous live births, body mass index (BMI) before pregnancy, smoking before pregnancy, and diabetes and high blood pressure before pregnancy. These variables may be related to whether an infection occurs and to the mother’s maternal mortality.
